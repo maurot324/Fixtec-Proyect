@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - FIXTEC System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 60px; height: 60px; left: 20%; animation-delay: 2s; }
+        .particle:nth-child(3) { width: 100px; height: 100px; left: 70%; animation-delay: 4s; }
+        .particle:nth-child(4) { width: 40px; height: 40px; left: 80%; animation-delay: 6s; }
+        .particle:nth-child(5) { width: 120px; height: 120px; left: 60%; animation-delay: 8s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-40px) rotate(180deg); opacity: 0.3; }
+        }
+
+        /* Main container */
+        .register-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .register-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .register-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-section {
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .register-title {
+            color: #333;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .register-subtitle {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Form styling */
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-label {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-input.valid {
+            border-color: var(--success-color);
+            background: #f0fff4;
+        }
+
+        .form-input.error {
+            border-color: var(--danger-color);
+            background: #fff5f5;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            bottom: 15px;
+            color: #999;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .form-input:focus + .input-icon {
+            color: #667eea;
+        }
+
+        .validation-icon {
+            position: absolute;
+            right: 18px;
+            bottom: 15px;
+            font-size: 1.1rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .validation-icon.show {
+            opacity: 1;
+        }
+
+        .validation-icon.valid {
+            color: var(--success-color);
+        }
+
+        .validation-icon.error {
+            color: var(--danger-color);
+        }
+
+        /* Validation messages */
+        .field-feedback {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .field-feedback.show {
+            opacity: 1;
+        }
+
+        .field-feedback.valid {
+            color: var(--success-color);
+        }
+
+        .field-feedback.error {
+            color: var(--danger-color);
+        }
+
+        /* Button styling */
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .register-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .register-btn .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Messages styling */
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: none;
+            font-weight: 500;
+            animation: fadeInDown 0.5s ease-out;
+            text-align: left;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .alert-error {
+            background: #fff5f5;
+            color: #dc3545;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-success {
+            background: #f0fff4;
+            color: #28a745;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-info {
+            background: #f0f9ff;
+            color: #0ea5e9;
+            border-left: 4px solid #0ea5e9;
+        }
+
+        /* Progress bar */
+        .form-progress {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: #e1e5e9;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-gradient);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .progress-text {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        /* Login link */
+        .login-link {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #5a67d8;
+            text-decoration: underline;
+        }
+
+        /* Phone number formatting */
+        .phone-helper {
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 3px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 15px;
+            }
+            
+            .register-card {
+                padding: 30px 25px;
+            }
+            
+            .register-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Success animation */
+        .success-animation {
+            animation: successPulse 0.6s ease-out;
+        }
+
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); background: rgba(40, 167, 69, 0.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Field strength indicators */
+        .field-strength {
+            display: flex;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .strength-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e1e5e9;
+            transition: all 0.3s ease;
+        }
+
+        .strength-dot.active {
+            background: var(--success-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="register-container">
+        <div class="register-card">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h1 class="register-title">Crear Cuenta</h1>
+                <p class="register-subtitle">Únete al sistema FIXTEC</p>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="form-progress">
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="progress-text" id="progressText">Completa la información básica</div>
+            </div>
+
+            <!-- Messages -->
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'error' }}">
+                        <i class="fas fa-exclamation-circle"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Registration form -->
+            <form method="POST" id="registerForm" novalidate>
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label class="form-label" for="name">Nombre Completo</label>
+                    <input 
+                        type="text" 
+                        class="form-input" 
+                        name="name" 
+                        id="name"
+                        placeholder="Ingresa tu nombre completo"
+                        required
+                        autocomplete="name"
+                        autofocus
+                    >
+                    <i class="fas fa-user input-icon"></i>
+                    <i class="validation-icon" id="nameValidation"></i>
+                    <div class="field-feedback" id="nameFeedback"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Correo Electrónico</label>
+                    <input 
+                        type="email" 
+                        class="form-input" 
+                        name="email" 
+                        id="email"
+                        placeholder="correo@ejemplo.com"
+                        required
+                        autocomplete="email"
+                    >
+                    <i class="fas fa-envelope input-icon"></i>
+                    <i class="validation-icon" id="emailValidation"></i>
+                    <div class="field-feedback" id="emailFeedback"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phoneNumber">Número de Teléfono</label>
+                    <input 
+                        type="tel" 
+                        class="form-input" 
+                        name="phoneNumber" 
+                        id="phoneNumber"
+                        placeholder="0981 123 456"
+                        required
+                        autocomplete="tel"
+                        pattern="[0-9\s\-\+\(\)]+"
+                    >
+                    <i class="fas fa-phone input-icon"></i>
+                    <i class="validation-icon" id="phoneValidation"></i>
+                    <div class="field-feedback" id="phoneFeedback"></div>
+                    <div class="phone-helper">Formato: 0981 123 456 o +595 981 123 456</div>
+                </div>
+                <!-- Agregar después del campo Teléfono -->
+                <div class="form-group">
+                    <label for="ci_number">Número de CI</label>
+                    <input type="text" 
+                        id="ci_number" 
+                        name="ci_number" 
+                        placeholder="Ingresa tu número de cédula" 
+                        required>
+                    <small>Formato: sin puntos ni espacios (ej: 1234567)</small>
+                </div>
+                <button type="submit" class="register-btn" id="registerButton" disabled>
+                    <div class="spinner" id="registerSpinner"></div>
+                    <i class="fas fa-arrow-right" id="registerIcon"></i>
+                    <span id="registerText">Continuar</span>
+                </button>
+            </form>
+
+            <div class="login-link">
+                ¿Ya tienes una cuenta? 
+                <a href="{% url 'login' %}">Iniciar Sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const form = document.getElementById('registerForm');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phoneNumber');
+            const registerButton = document.getElementById('registerButton');
+            const registerSpinner = document.getElementById('registerSpinner');
+            const registerIcon = document.getElementById('registerIcon');
+            const registerText = document.getElementById('registerText');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+
+            // Validation state
+            const validationState = {
+                name: false,
+                email: false,
+                phone: false
+            };
+
+            // Setup input validation
+            setupValidation();
+
+            function setupValidation() {
+                nameInput.addEventListener('input', () => validateName());
+                nameInput.addEventListener('blur', () => validateName(true));
+
+                emailInput.addEventListener('input', () => validateEmail());
+                emailInput.addEventListener('blur', () => validateEmail(true));
+
+                phoneInput.addEventListener('input', () => {
+                    formatPhoneNumber();
+                    validatePhone();
+                });
+                phoneInput.addEventListener('blur', () => validatePhone(true));
+            }
+
+            function validateName(showFeedback = false) {
+                const value = nameInput.value.trim();
+                const isValid = value.length >= 2 && /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/.test(value);
+                
+                updateFieldValidation('name', isValid, showFeedback, 
+                    isValid ? 'Nombre válido' : 'Nombre debe tener al menos 2 caracteres (solo letras)');
+                
+                return isValid;
+            }
+
+            function validateEmail(showFeedback = false) {
+                const value = emailInput.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                const isValid = emailRegex.test(value);
+                
+                updateFieldValidation('email', isValid, showFeedback,
+                    isValid ? 'Email válido' : 'Ingresa un email válido');
+                
+                return isValid;
+            }
+
+            function validatePhone(showFeedback = false) {
+                const value = phoneInput.value.trim();
+                const phoneRegex = /^(\+595|0)?9[0-9]{8}$|^(\+595|0)?[2-8][0-9]{6,7}$/;
+                const cleanValue = value.replace(/[\s\-\(\)]/g, '');
+                const isValid = phoneRegex.test(cleanValue);
+                
+                updateFieldValidation('phone', isValid, showFeedback,
+                    isValid ? 'Teléfono válido' : 'Ingresa un número de teléfono paraguayo válido');
+                
+                return isValid;
+            }
+
+            function updateFieldValidation(field, isValid, showFeedback, message) {
+                const input = document.getElementById(field === 'phone' ? 'phoneNumber' : field);
+                const validationIcon = document.getElementById(field + 'Validation');
+                const feedback = document.getElementById(field + 'Feedback');
+
+                // Update validation state
+                validationState[field] = isValid;
+
+                // Update input styling
+                input.classList.remove('valid', 'error');
+                input.classList.add(isValid ? 'valid' : 'error');
+
+                // Update validation icon
+                validationIcon.classList.remove('fas', 'fa-check-circle', 'fa-times-circle', 'valid', 'error', 'show');
+                if (input.value.trim()) {
+                    validationIcon.classList.add('fas', isValid ? 'fa-check-circle' : 'fa-times-circle', 
+                                                isValid ? 'valid' : 'error', 'show');
+                }
+
+                // Update feedback message
+                if (showFeedback && input.value.trim()) {
+                    feedback.textContent = message;
+                    feedback.classList.remove('valid', 'error', 'show');
+                    feedback.classList.add(isValid ? 'valid' : 'error', 'show');
+                } else {
+                    feedback.classList.remove('show');
+                }
+
+                updateProgress();
+            }
+
+            function formatPhoneNumber() {
+                let value = phoneInput.value.replace(/\D/g, '');
+                
+                // Format Paraguay phone numbers
+                if (value.startsWith('595')) {
+                    value = '+' + value.slice(0, 3) + ' ' + value.slice(3, 6) + ' ' + value.slice(6, 9) + ' ' + value.slice(9, 12);
+                } else if (value.startsWith('0')) {
+                    if (value.length > 4) {
+                        value = value.slice(0, 4) + ' ' + value.slice(4, 7) + ' ' + value.slice(7, 10);
+                    }
+                }
+
+                phoneInput.value = value;
+            }
+
+            function updateProgress() {
+                const validFields = Object.values(validationState).filter(Boolean).length;
+                const totalFields = Object.keys(validationState).length;
+                const progress = (validFields / totalFields) * 100;
+
+                progressBar.style.width = progress + '%';
+                
+                if (progress === 0) {
+                    progressText.textContent = 'Completa la información básica';
+                } else if (progress < 100) {
+                    progressText.textContent = `Progreso: ${validFields}/${totalFields} campos completados`;
+                } else {
+                    progressText.textContent = '¡Información completa! Listo para continuar';
+                    registerButton.classList.add('success-animation');
+                    setTimeout(() => registerButton.classList.remove('success-animation'), 600);
+                }
+
+                // Enable/disable submit button
+                registerButton.disabled = progress < 100;
+            }
+
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                // Validate all fields
+                const nameValid = validateName(true);
+                const emailValid = validateEmail(true);
+                const phoneValid = validatePhone(true);
+
+                if (!nameValid || !emailValid || !phoneValid) {
+                    e.preventDefault();
+                    showMessage('Por favor, corrige los errores en el formulario.', 'error');
+                    return;
+                }
+
+                // Show loading state
+                registerButton.disabled = true;
+                registerSpinner.style.display = 'inline-block';
+                registerIcon.style.display = 'none';
+                registerText.textContent = 'Procesando...';
+            });
+
+            // Utility functions
+            function showMessage(message, type = 'info') {
+                const messagesContainer = document.querySelector('.messages') || createMessagesContainer();
+                
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type}`;
+                alertDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+                
+                messagesContainer.appendChild(alertDiv);
+                
+                setTimeout(() => {
+                    alertDiv.style.opacity = '0';
+                    alertDiv.style.transform = 'translateY(-10px)';
+                    setTimeout(() => alertDiv.remove(), 300);
+                }, 5000);
+            }
+
+            function createMessagesContainer() {
+                const container = document.createElement('div');
+                container.className = 'messages';
+                form.parentNode.insertBefore(container, form);
+                return container;
+            }
+
+            // Auto-hide existing messages
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    alert.style.opacity = '0';
+                    alert.style.transform = 'translateY(-10px)';
+                    setTimeout(() => alert.remove(), 300);
+                }, 5000);
+            });
+
+            // Prevent form resubmission on page refresh
+            if (window.history.replaceState) {
+                window.history.replaceState(null, null, window.location.href);
+            }
+
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !registerButton.disabled) {
+                    form.dispatchEvent(new Event('submit'));
+                }
+            });
+        });
+    </script>
+</body>
+</html>

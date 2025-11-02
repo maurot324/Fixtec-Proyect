@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIXTEC - Dashboard Administrativo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #dc2626 0%, #1e40af 100%);
+            color: #1a202c;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #dc2626;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.3);
+        }
+        
+        .logo i {
+            font-size: 26px;
+            color: white;
+        }
+        
+        .company-info h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #dc2626, #1e40af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .company-info p {
+            font-size: 0.95rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+        
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .nav-btn {
+            padding: 10px 18px;
+            background: #f8fafc;
+            color: #475569;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+        
+        .nav-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-1px);
+            text-decoration: none;
+            color: #334155;
+        }
+        
+        .nav-btn.primary {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            border: none;
+        }
+        
+        .nav-btn.primary:hover {
+            background: linear-gradient(135deg, #b91c1c, #991b1b);
+            color: white;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f5f9;
+            padding: 10px 16px;
+            border-radius: 25px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 30px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .page-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .page-title {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            margin-bottom: 8px;
+        }
+        
+        .page-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #dc2626, #1e40af);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .stat-info h3 {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #1e293b;
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1;
+        }
+        
+        .stat-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .stat-icon.total { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+        .stat-icon.today { background: linear-gradient(135deg, #10b981, #059669); }
+        .stat-icon.pending { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .stat-icon.ready { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .stat-icon.calling { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+        .stat-icon.techs { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        
+        /* Quick Actions */
+        .quick-actions {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border: 1px solid #f1f5f9;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #dc2626;
+        }
+        
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .action-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .action-card:hover {
+            background: #f1f5f9;
+            border-color: #dc2626;
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.15);
+        }
+        
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: white;
+            margin: 0 auto 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .action-card:hover .action-icon {
+            transform: scale(1.1);
+        }
+        
+        .action-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+        
+        .action-subtitle {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.4;
+        }
+        
+        /* Recent Activity */
+        .activity-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .activity-container {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f1f5f9;
+        }
+        
+        .activity-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .activity-item {
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid #dc2626;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .activity-item:hover {
+            background: #f1f5f9;
+            transform: translateX(3px);
+        }
+        
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .order-number {
+            font-weight: 800;
+            color: #dc2626;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+        }
+        
+        .order-status {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .status-pending { background: rgba(245, 158, 11, 0.1); color: #d97706; }
+        .status-in_progress { background: rgba(59, 130, 246, 0.1); color: #2563eb; }
+        .status-ready_for_delivery { background: rgba(16, 185, 129, 0.1); color: #059669; }
+        .status-calling { background: rgba(220, 38, 38, 0.1); color: #dc2626; }
+        .status-delivered { background: rgba(107, 114, 128, 0.1); color: #6b7280; }
+        
+        .customer-name {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .equipment-info {
+            font-size: 0.85rem;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        /* System Status */
+        .system-status {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .status-indicator {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 35px;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .status-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .status-subtitle {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        /* Live Updates */
+        .live-updates {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 12px 18px;
+            border-radius: 25px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e2e8f0;
+            font-size: 0.8rem;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .activity-section {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .main-content {
+                padding: 20px 15px;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-section">
+            <div class="logo">
+                <i class="fas fa-tools"></i>
+            </div>
+            <div class="company-info">
+                <h1>FIXTEC</h1>
+                <p>Dashboard Administrativo</p>
+            </div>
+        </div>
+        
+        <div class="header-nav">
+            <a href="{% url 'pantalla_publica' %}" class="nav-btn" target="_blank">
+                <i class="fas fa-tv"></i> Pantalla Pública
+            </a>
+            <a href="{% url 'technician_panel' %}" class="nav-btn">
+                <i class="fas fa-wrench"></i> Panel Técnico
+            </a>
+            <a href="/admin/" class="nav-btn" target="_blank">
+                <i class="fas fa-cog"></i> Admin
+            </a>
+            
+            <div class="user-info">
+                <div class="user-avatar">{{ user.username|first|upper }}</div>
+                <div>
+                    <div style="font-weight: 600; font-size: 0.85rem;">{{ user.username|title }}</div>
+                    <div style="font-size: 0.7rem; color: #64748b;">Administrador</div>
+                </div>
+            </div>
+            
+            <a href="{% url 'logout' %}" class="nav-btn primary">
+                <i class="fas fa-sign-out-alt"></i> Salir
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Dashboard Administrativo</h1>
+            <p class="page-subtitle">Control y monitoreo del sistema FIXTEC</p>
+        </div>
+
+        <!-- Estadísticas Principales -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-info">
+                        <h3>Total de Órdenes</h3>
+                        <div class="stat-value" id="total-orders">{{ total_orders }}</div>
+                    </div>
+                    <div class="stat-icon total">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-info">
+                        <h3>Órdenes Hoy</h3>
+                        <div class="stat-value" id="orders-today">{{ orders_today }}</div>
+                    </div>
+                    <div class="stat-icon today">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-info">
+                        <h3>En Proceso</h3>
+                        <div class="stat-value" id="orders-pending">{{ orders_pending }}</div>
+                    </div>
+                    <div class="stat-icon pending">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-info">
+                        <h3>Listas</h3>
+                        <div class="stat-value" id="orders-ready">{{ orders_ready }}</div>
+                    </div>
+                    <div class="stat-icon ready">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-info">
+                        <h3>Llamando</h3>
+                        <div class="stat-value" id="orders-calling">{{ orders_calling }}</div>
+                    </div>
+                    <div class="stat-icon calling">
+                        <i class="fas fa-volume-up"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-info">
+                        <h3>Técnicos Activos</h3>
+                        <div class="stat-value" id="active-technicians">{{ active_technicians }}</div>
+                    </div>
+                    <div class="stat-icon techs">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Acciones Rápidas -->
+        <div class="quick-actions">
+            <h2 class="section-title">
+                <i class="fas fa-bolt"></i>
+                Acciones Rápidas
+            </h2>
+            <div class="actions-grid">
+                <a href="{% url 'technician_panel' %}" class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <div class="action-title">Panel Técnico</div>
+                    <div class="action-subtitle">Gestionar órdenes y técnicos</div>
+                </a>
+
+                <a href="{% url 'pantalla_publica' %}" class="action-card" target="_blank">
+                    <div class="action-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <div class="action-title">Pantalla Pública</div>
+                    <div class="action-subtitle">Vista en tiempo real para clientes</div>
+                </a>
+
+                <a href="/admin/" class="action-card" target="_blank">
+                    <div class="action-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="action-title">Administración</div>
+                    <div class="action-subtitle">Gestión completa de datos</div>
+                </a>
+
+                <div class="action-card" onclick="exportData()">
+                    <div class="action-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <div class="action-title">Exportar Datos</div>
+                    <div class="action-subtitle">Generar reportes del sistema</div>
+                </div>
+
+                <div class="action-card" onclick="systemBackup()">
+                    <div class="action-icon">
+                        <i class="fas fa-save"></i>
+                    </div>
+                    <div class="action-title">Backup</div>
+                    <div class="action-subtitle">Respaldar datos del sistema</div>
+                </div>
+
+                <div class="action-card" onclick="systemSettings()">
+                    <div class="action-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="action-title">Configuración</div>
+                    <div class="action-subtitle">Ajustes del sistema</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actividad Reciente y Estado del Sistema -->
+        <div class="activity-section">
+            <div class="activity-container">
+                <h2 class="section-title">
+                    <i class="fas fa-history"></i>
+                    Actividad Reciente
+                </h2>
+                <div class="activity-list">
+                    {% for order in recent_orders %}
+                    <div class="activity-item">
+                        <div class="activity-header">
+                            <span class="order-number">{{ order.order_number }}</span>
+                            <span class="order-status status-{{ order.status }}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </div>
+                        <div class="customer-name">{{ order.customer.name }}</div>
+                        <div class="equipment-info">
+                            <i class="fas fa-laptop"></i>
+                            <span>{{ order.brand }} {{ order.model }}</span>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div style="text-align: center; padding: 40px; color: #94a3b8;">
+                        <i class="fas fa-inbox" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+                        <p>No hay actividad reciente</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="activity-container">
+                <h2 class="section-title">
+                    <i class="fas fa-heartbeat"></i>
+                    Estado del Sistema
+                </h2>
+                <div class="system-status">
+                    <div class="status-indicator">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="status-title">Sistema Operativo</div>
+                    <div class="status-subtitle">Todos los servicios funcionando correctamente</div>
+                    
+                    <div style="margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left;">
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 8px;">
+                            <div style="font-weight: 600; color: #1e293b; margin-bottom: 5px;">Uptime</div>
+                            <div style="font-family: 'JetBrains Mono', monospace; color: #10b981;">99.9%</div>
+                        </div>
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 8px;">
+                            <div style="font-weight: 600; color: #1e293b; margin-bottom: 5px;">Performance</div>
+                            <div style="font-family: 'JetBrains Mono', monospace; color: #10b981;">Óptimo</div>
+                        </div>
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 8px;">
+                            <div style="font-weight: 600; color: #1e293b; margin-bottom: 5px;">Conexiones</div>
+                            <div style="font-family: 'JetBrains Mono', monospace; color: #10b981;" id="active-connections">{{ active_technicians }}</div>
+                        </div>
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 8px;">
+                            <div style="font-weight: 600; color: #1e293b; margin-bottom: 5px;">Última Sync</div>
+                            <div style="font-family: 'JetBrains Mono', monospace; color: #10b981;" id="last-sync">Ahora</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Live Updates Indicator -->
+    <div class="live-updates">
+        <div class="live-dot"></div>
+        <span id="update-status">Actualizando en tiempo real...</span>
+    </div>
+
+    <script>
+        // Actualizar estadísticas
+        async function updateStats() {
+            try {
+                const response = await fetch('/api/dashboard-stats/');
+                const data = await response.json();
+                
+                // Actualizar números
+                document.getElementById('total-orders').textContent = data.total_orders;
+                document.getElementById('orders-today').textContent = data.orders_today;
+                document.getElementById('orders-pending').textContent = data.orders_pending;
+                document.getElementById('orders-ready').textContent = data.orders_ready;
+                document.getElementById('orders-calling').textContent = data.orders_calling;
+                document.getElementById('active-technicians').textContent = data.active_technicians;
+                document.getElementById('active-connections').textContent = data.active_technicians;
+                
+                // Actualizar timestamp
+                const now = new Date();
+                document.getElementById('update-status').textContent = 
+                    `Última actualización: ${now.toLocaleTimeString()}`;
+                document.getElementById('last-sync').textContent = now.toLocaleTimeString();
+                
+            } catch (error) {
+                console.error('Error actualizando estadísticas:', error);
+                document.getElementById('update-status').textContent = 'Error de conexión';
+            }
+        }
+        
+        // Funciones de acciones
+        function exportData() {
+            alert('Generando reporte del sistema...\n(Funcionalidad en desarrollo)');
+        }
+        
+        function systemBackup() {
+            if (confirm('¿Realizar backup completo del sistema?')) {
+                alert('Backup iniciado...\n(Funcionalidad en desarrollo)');
+            }
+        }
+        
+        function systemSettings() {
+            alert('Panel de configuración\n(Funcionalidad en desarrollo)');
+        }
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStats();
+            setInterval(updateStats, 30000); // Actualizar cada 30 segundos
+        });
+    </script>
+</body>
+</html>

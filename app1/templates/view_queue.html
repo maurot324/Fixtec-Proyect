@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado de Reparaciones - TechRepair</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            overflow: hidden;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 4px solid #00ff88;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .datetime {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .board-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-height: calc(100vh - 150px);
+            overflow-y: auto;
+        }
+
+        .status-column {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            min-height: 400px;
+        }
+
+        .column-header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-bottom: 2px solid;
+        }
+
+        .received { border-color: #3498db; }
+        .diagnosis { border-color: #f39c12; }
+        .waiting_approval { border-color: #e74c3c; }
+        .in_repair { border-color: #9b59b6; }
+        .waiting_parts { border-color: #e67e22; }
+        .testing { border-color: #1abc9c; }
+        .ready { border-color: #00ff88; animation: pulse-green 2s infinite; }
+
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 136, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(0, 255, 136, 0.8); }
+        }
+
+        .orders-list {
+            padding: 20px;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .order-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .order-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .order-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .customer-name {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .device-info {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .order-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .priority-badge {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .priority-urgent { background: #e74c3c; }
+        .priority-high { background: #f39c12; }
+        .priority-normal { background: #3498db; }
+        .priority-low { background: #95a5a6; }
+
+        .no-orders {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        /* Color coding for order cards */
+        .received .order-card { border-left-color: #3498db; }
+        .diagnosis .order-card { border-left-color: #f39c12; }
+        .waiting_approval .order-card { border-left-color: #e74c3c; }
+        .in_repair .order-card { border-left-color: #9b59b6; }
+        .waiting_parts .order-card { border-left-color: #e67e22; }
+        .testing .order-card { border-left-color: #1abc9c; }
+        .ready .order-card { 
+            border-left-color: #00ff88; 
+            background: rgba(0, 255, 136, 0.2);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px rgba(0, 255, 136, 0.5); }
+            to { box-shadow: 0 0 20px rgba(0, 255, 136, 0.8); }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔧 Estado de Reparaciones - FIXTEC</h1>
+        <div class="datetime" id="datetime"></div>
+    </div>
+
+    <div class="board-container">
+        {% for status_label, orders in orders_by_status.items %}
+        <div class="status-column {{ orders.0.status|default:'empty' }}">
+            <div class="column-header">
+                {{ status_label }}
+                <span style="font-size: 0.9rem; opacity: 0.8;">({{ orders|length }})</span>
+            </div>
+            <div class="orders-list">
+                {% if orders %}
+                    {% for order in orders %}
+                    <div class="order-card">
+                        <div class="order-number">#{{ order.order_number }}</div>
+                        <div class="customer-name">👤 {{ order.customer.name }}</div>
+                        <div class="device-info">💻 {{ order.brand }} {{ order.model }}</div>
+                        <div class="order-meta">
+                            <span>📅 {{ order.created_at|date:"d/m H:i" }}</span>
+                            <span class="priority-badge priority-{{ order.priority }}">
+                                {{ order.get_priority_display|upper }}
+                            </span>
+                        </div>
+                        {% if order.technician %}
+                        <div style="font-size: 0.8rem; opacity: 0.7; margin-top: 5px;">
+                            🔧 {{ order.technician.get_full_name }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="no-orders">
+                        Sin órdenes en este estado
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script>
+        // Actualizar fecha y hora
+        function updateDateTime() {
+            const now = new Date();
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            document.getElementById('datetime').textContent = now.toLocaleDateString('es-ES', options);
+        }
+
+        // Actualizar cada segundo
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        // Auto-refresh para actualizar órdenes cada 30 segundos
+        setInterval(function() {
+            location.reload();
+        }, 30000);
+
+        // Efectos de sonido para nuevas órdenes (opcional)
+        let lastOrderCount = {{ orders_by_status.values|length }};
+        
+        function checkForNewOrders() {
+            fetch('/api/orders/status/')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.orders.length > lastOrderCount) {
+                        // Nueva orden recibida - podríamos reproducir un sonido aquí
+                        console.log('Nueva orden recibida!');
+                        lastOrderCount = data.orders.length;
+                    }
+                });
+        }
+
+        // Verificar nuevas órdenes cada 10 segundos
+        setInterval(checkForNewOrders, 10000);
+
+        // Animación de entrada para las cards
+        function animateCards() {
+            const cards = document.querySelectorAll('.order-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        }
+
+        animateCards();
+    </script>
+</body>
+</html>

@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIXTEC - Estado de Órdenes</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            color: #1a1a1a;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Efectos de fondo técnicos */
+        .tech-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.02;
+            background-image: 
+                linear-gradient(rgba(152,21,152,.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(152,21,152,.15) 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: 0;
+        }
+        
+        /* Header estilo moderno */
+        .header {
+            background: linear-gradient(135deg, #560461 0%, #981598 50%, #b706c8 100%);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(152, 21, 152, 0.3);
+            position: relative;
+            z-index: 10;
+            border-bottom: 3px solid #b706c8;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #b706c8, #981598, #560461, #981598, #b706c8);
+            background-size: 200% 100%;
+            animation: tech-scan 3s linear infinite;
+        }
+        
+        @keyframes tech-scan {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #b706c8 0%, #981598 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(183, 6, 200, 0.4);
+            position: relative;
+        }
+        
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #b706c8, #981598, #560461, #981598, #b706c8);
+            border-radius: 10px;
+            z-index: -1;
+            animation: logo-glow 2s linear infinite;
+        }
+        
+        @keyframes logo-glow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+        
+        .logo i {
+            font-size: 28px;
+            color: white;
+        }
+        
+        .company-info h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 2px;
+            text-shadow: 0 0 20px rgba(183, 6, 200, 0.6);
+            letter-spacing: 3px;
+            position: relative;
+        }
+        
+        .company-info h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #b706c8, transparent);
+            animation: text-scan 2s ease-in-out infinite;
+        }
+        
+        @keyframes text-scan {
+            0%, 100% { width: 0%; }
+            50% { width: 100%; }
+        }
+        
+        .company-info p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: #e0d5e7;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Imagen en el header - CENTRADA */
+        .header-image {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-image img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.4);
+            background: white;
+            padding: 5px;
+        }
+        
+        .header-status {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+        
+        .status-module {
+            background: rgba(183, 6, 200, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(183, 6, 200, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse-tech 1.5s infinite;
+            box-shadow: 0 0 10px #10b981;
+        }
+        
+        @keyframes pulse-tech {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+        
+        /* Layout principal */
+        .main-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            height: calc(100vh - 150px);
+            gap: 2px;
+            background: #f8fafc;
+            position: relative;
+            z-index: 5;
+        }
+        
+        /* Sección LLAMANDO */
+        .calling-section {
+            background: white;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .calling-header {
+            background: linear-gradient(135deg, #981598 0%, #b706c8 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            border-bottom: 3px solid #b706c8;
+        }
+        
+        .calling-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent 0px,
+                transparent 2px,
+                rgba(255, 255, 255, 0.1) 2px,
+                rgba(255, 255, 255, 0.1) 4px
+            );
+            animation: data-stream 2s linear infinite;
+        }
+        
+        @keyframes data-stream {
+            0% { transform: translateX(-10px); }
+            100% { transform: translateX(10px); }
+        }
+        
+        .calling-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .calling-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* MÚLTIPLES ÓRDENES LADO A LADO */
+        .calling-content {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            align-content: flex-start;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            gap: 20px;
+            overflow-y: auto;
+        }
+        
+        .order-display {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(152, 21, 152, 0.15);
+            border: 2px solid #e2e8f0;
+            position: relative;
+            width: 280px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .order-display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #981598, #b706c8, #981598);
+            animation: progress-bar 3s ease-in-out infinite;
+        }
+        
+        @keyframes progress-bar {
+            0%, 100% { transform: scaleX(0.3); }
+            50% { transform: scaleX(1); }
+        }
+        
+        .order-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #981598;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 15px rgba(152, 21, 152, 0.3);
+            position: relative;
+            word-break: break-all;
+        }
+        
+        .order-number::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #981598, #b706c8);
+            border-radius: 2px;
+        }
+        
+        .customer-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .equipment-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 15px;
+            border-left: 3px solid #981598;
+        }
+        
+        .action-indicator {
+            background: linear-gradient(135deg, #981598 0%, #b706c8 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 20px rgba(152, 21, 152, 0.4);
+            font-family: 'Poppins', sans-serif;
+            animation: alert-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes alert-pulse {
+            0%, 100% { 
+                box-shadow: 0 4px 20px rgba(152, 21, 152, 0.4);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 6px 25px rgba(183, 6, 200, 0.6);
+                transform: scale(1.02);
+            }
+        }
+        
+        /* Sección Cola */
+        .queue-section {
+            background: white;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .queue-header {
+            background: linear-gradient(135deg, #560461 0%, #981598 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #ffffff;
+        }
+        
+        .queue-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .queue-counter {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .queue-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #fafbfc;
+        }
+        
+        .queue-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 20px;
+            padding-bottom: 45px;
+            border-radius: 8px;
+            border-left: 4px solid #981598;
+            box-shadow: 0 2px 8px rgba(152, 21, 152, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .queue-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #981598, #b706c8);
+            transition: width 0.3s ease;
+        }
+        
+        .queue-item:hover {
+            transform: translateX(3px);
+            box-shadow: 0 4px 15px rgba(152, 21, 152, 0.15);
+            border-color: #b706c8;
+        }
+        
+        .queue-item:hover::before {
+            width: 6px;
+        }
+        
+        .queue-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .queue-order-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #981598;
+        }
+        
+        .queue-badges {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+        }
+        
+        .queue-wait-time {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .queue-service-type {
+            background: linear-gradient(135deg, #981598 0%, #b706c8 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.5px;
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            box-shadow: 0 2px 8px rgba(152, 21, 152, 0.3);
+        }
+        
+        .queue-customer {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .queue-equipment {
+            color: #64748b;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Estados vacíos */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 40px;
+            color: #64748b;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.4;
+            color: #981598;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #560461;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .empty-state p {
+            font-size: 1rem;
+            opacity: 0.7;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #f8fafc;
+            border-top: 2px solid #e2e8f0;
+            padding: 12px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #64748b;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .footer-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+        
+        /* Scrollbar personalizado */
+        .queue-content::-webkit-scrollbar,
+        .calling-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .queue-content::-webkit-scrollbar-track,
+        .calling-content::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 3px;
+        }
+        
+        .queue-content::-webkit-scrollbar-thumb,
+        .calling-content::-webkit-scrollbar-thumb {
+            background: #981598;
+            border-radius: 3px;
+        }
+        
+        .queue-content::-webkit-scrollbar-thumb:hover,
+        .calling-content::-webkit-scrollbar-thumb:hover {
+            background: #b706c8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr 1fr;
+            }
+            
+            .calling-title { font-size: 1.8rem; }
+            .order-display { width: 250px; }
+        }
+        
+        @media (max-width: 768px) {
+            .header { padding: 15px 20px; }
+            .company-info h1 { font-size: 2.2rem; }
+            .calling-content { padding: 20px 15px; }
+            .queue-content { padding: 15px; }
+            .order-display { width: 220px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="tech-grid"></div>
+    
+    <header class="header">
+        <div class="logo-section">
+            <div class="logo">
+                <i class="fas fa-microchip"></i>
+            </div>
+            <div class="company-info">
+                <h1>FIXTEC</h1>
+                <p>Sistemas de Reparación Técnica</p>
+            </div>
+        </div>
+        
+        <!-- Imagen centrada en el header -->
+        <div class="header-image">
+            <img src="{% static 'img/jaguaretefixtec.jpg' %}" alt="Logo Jaguarete Fixtec">
+        </div>
+        
+        <div class="header-status">
+            <div class="status-module">
+                <div class="status-indicator"></div>
+                <span>SISTEMA ACTIVO</span>
+            </div>
+            <div class="status-module">
+                <i class="fas fa-clock"></i>
+                <span id="current-time"></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sección LLAMANDO -->
+        <section class="calling-section">
+            <div class="calling-header">
+                <div class="calling-title">
+                    <i class="fas fa-broadcast-tower"></i>
+                     LLAMANDO
+                </div>
+                <div class="calling-subtitle">Pasar al Mostrador de Servicio</div>
+            </div>
+            <div class="calling-content" id="calling-content">
+                <!-- Contenido dinámico -->
+            </div>
+        </section>
+
+        <!-- Sección Cola -->
+        <section class="queue-section">
+            <div class="queue-header">
+                <div class="queue-title">
+                    <i class="fas fa-list-ol"></i>
+                    ÓRDENES PENDIENTES
+                </div>
+                <div class="queue-counter">
+                    <span id="queue-count">0</span> EN PROCESO
+                </div>
+            </div>
+            <div class="queue-content" id="queue-content">
+                <!-- Contenido dinámico -->
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-section">
+            <div class="footer-item">
+                <i class="fas fa-sync-alt"></i>
+                <span id="last-update">ÚLTIMA ACTUALIZACIÓN: --</span>
+            </div>
+        </div>
+        <div class="footer-section">
+            <div class="footer-item">
+                <i class="fas fa-satellite-dish"></i>
+                <span>FIXTEC SISTEMAS TÉCNICOS</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentCallingOrder = null;
+        
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('es-PY', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+            document.getElementById('current-time').textContent = timeString;
+        }
+        
+        async function loadOrderStatus() {
+    try {
+        const response = await fetch('/api/cola/');
+        const data = await response.json();
+        
+        // CAMBIO: ahora ordenes_llamando es un array
+        const callingOrders = data.ordenes_llamando || [];
+        const queueOrders = data.ordenes_en_fila || [];
+        
+        updateCallingSection(callingOrders);
+        updateQueueSection(queueOrders);
+        
+        const now = new Date();
+        document.getElementById('last-update').textContent = 
+            `ÚLTIMA ACTUALIZACIÓN: ${now.toLocaleTimeString()}`;
+        
+    } catch (error) {
+        console.error('Error al cargar datos:', error);
+        showErrorState();
+    }
+}
+        
+        function updateCallingSection(callingOrders) {
+            const callingContent = document.getElementById('calling-content');
+            
+            if (callingOrders.length === 0) {
+                callingContent.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-satellite"></i>
+                        <h3>MODO ESPERA</h3>
+                        <p>No hay llamadas activas en cola</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const ordersHTML = callingOrders.map(order => `
+                <div class="order-display">
+                    <div class="order-number">${order.numero_orden}</div>
+                    <div class="customer-name">${order.nombre_cliente}</div>
+                    <div class="equipment-info">
+                        <i class="fas fa-microchip"></i>
+                        <span>${order.equipo}</span>
+                    </div>
+                    <div class="action-indicator">
+                        <i class="fas fa-arrow-right"></i>
+                        DIRIGIRSE AL MOSTRADOR
+                    </div>
+                </div>
+            `).join('');
+            
+            callingContent.innerHTML = ordersHTML;
+        }
+        
+        function updateQueueSection(queueOrders) {
+            const queueContent = document.getElementById('queue-content');
+            const queueCount = document.getElementById('queue-count');
+            
+            queueCount.textContent = queueOrders.length;
+            
+            if (queueOrders.length === 0) {
+                queueContent.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>COLA VACÍA</h3>
+                        <p>No hay órdenes pendientes</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const queueHTML = queueOrders.map(order => `
+                <div class="queue-item">
+                    <div class="queue-item-header">
+                        <div class="queue-order-number">${order.numero_orden}</div>
+                        <div class="queue-badges">
+                            <div class="queue-wait-time">
+                                <i class="fas fa-clock"></i>
+                                ${order.tiempo_espera || 'NEW'}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="queue-customer">${order.nombre_cliente}</div>
+                    <div class="queue-equipment">
+                        <i class="fas fa-microchip"></i>
+                        <span>${order.equipo}</span>
+                    </div>
+                    ${order.tipo_servicio ? `<div class="queue-service-type">${order.tipo_servicio}</div>` : ''}
+                </div>
+            `).join('');
+            
+            queueContent.innerHTML = queueHTML;
+        }
+        
+        function showErrorState() {
+            document.getElementById('calling-content').innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-exclamation-triangle" style="color: #981598;"></i>
+                    <h3>ERROR DE CONEXIÓN</h3>
+                    <p>Intentando reconectar...</p>
+                </div>
+            `;
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTime();
+            setInterval(updateTime, 1000);
+            
+            loadOrderStatus();
+            setInterval(loadOrderStatus, 10000);
+        });
+    </script>
+</body>
+</html>

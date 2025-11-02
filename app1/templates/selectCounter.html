@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l" crossorigin="anonymous">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Dashboard - Selector de Contador</title>
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .selector-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .title {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.2rem;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .custom-select {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 15px 20px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 12px center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+            padding-right: 50px;
+        }
+        
+        .custom-select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background-color: #fff;
+        }
+        
+        .custom-select:hover {
+            border-color: #667eea;
+            background-color: #fff;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 15px 30px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            background: linear-gradient(135deg, #5a67d8 0%, #6b5b95 100%);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .submit-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .no-counter-message {
+            text-align: center;
+            color: #e74c3c;
+            font-size: 1.3rem;
+            margin-top: 20px;
+        }
+        
+        .icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+            display: block;
+        }
+        
+        .counter-count {
+            background: #e8f4f8;
+            color: #2980b9;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .selector-card {
+                padding: 25px;
+                margin: 15px;
+            }
+            
+            .title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Animación de carga para el botón */
+        .loading {
+            position: relative;
+            pointer-events: none;
+        }
+        
+        .loading::after {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            margin: auto;
+            border: 2px solid transparent;
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: button-loading-spinner 1s ease infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        @keyframes button-loading-spinner {
+            from {
+                transform: translate(-50%, -50%) rotate(0turn);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(1turn);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <div class="selector-card">
+            <form method="POST" action="selectCounter" id="counterForm">
+                {% csrf_token %}
+                
+                <i class="fas fa-calculator icon"></i>
+                
+                <h1 class="title">Seleccionar Contador</h1>
+                <p class="subtitle">Elige el contador que deseas utilizar</p>
+                
+                {% if availableCounters|length > 0 %}
+                    <div class="counter-count">
+                        <i class="fas fa-list-ul"></i> 
+                        {{ availableCounters|length }} contador{{ availableCounters|length|pluralize:"es" }} disponible{{ availableCounters|length|pluralize:"s" }}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="counter" class="form-label">
+                            <i class="fas fa-tag"></i> Contador:
+                        </label>
+                        <select name="counter" id="counter" class="form-control custom-select" required>
+                            <option value="" disabled selected>Selecciona un contador...</option>
+                            {% for counter in availableCounters %}
+                                <option value="{{ counter }}">{{ counter }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn submit-btn" id="submitBtn">
+                        <i class="fas fa-arrow-right"></i> Seleccionar Contador
+                    </button>
+                    
+                {% else %}
+                    <div class="no-counter-message">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: #e74c3c; margin-bottom: 20px;"></i>
+                        <h2>No hay contadores disponibles</h2>
+                        <p style="color: #7f8c8d; margin-top: 15px;">
+                            Por favor, contacta al administrador para configurar los contadores.
+                        </p>
+                    </div>
+                {% endif %}
+                
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS y dependencias -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Mejorar la experiencia del usuario con JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('counterForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const counterSelect = document.getElementById('counter');
+            
+            // Animación del botón al enviar el formulario
+            if (form && submitBtn) {
+                form.addEventListener('submit', function(e) {
+                    submitBtn.classList.add('loading');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Procesando...';
+                    
+                    // Simular un pequeño delay para mostrar la animación
+                    setTimeout(() => {
+                        // El formulario continuará con su envío normal
+                    }, 500);
+                });
+            }
+            
+            // Validación en tiempo real
+            if (counterSelect) {
+                counterSelect.addEventListener('change', function() {
+                    if (this.value) {
+                        submitBtn.disabled = false;
+                        submitBtn.style.opacity = '1';
+                    } else {
+                        submitBtn.disabled = true;
+                        submitBtn.style.opacity = '0.6';
+                    }
+                });
+                
+                // Estado inicial del botón
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.6';
+            }
+        });
+        
+        // Añadir efectos de hover suaves
+        document.querySelectorAll('.custom-select option').forEach(option => {
+            option.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = '#f8f9fa';
+            });
+        });
+    </script>
+</body>
+</html>

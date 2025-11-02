@@ -1,0 +1,14 @@
+{
+    // Use IntelliSense para saber los atributos posibles.
+    // Mantenga el puntero para ver las descripciones de los existentes atributos.
+    // Para más información, visite: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "msedge",
+            "request": "launch",
+            "name": "Open view_queue.html",
+            "file": "c:\\Users\\mauro\\Escritorio\\fixtexproyect\\app1\\templates\\view_queue.html"
+        }
+    ]
+}
